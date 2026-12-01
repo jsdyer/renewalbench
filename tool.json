@@ -1,7 +1,7 @@
 {
   "id": "renewalbench",
   "title": "Renewal Bench",
-  "description": "Compare Canadian mortgage renewal quotes, payment schedules and prepayments over the same period.",
+  "description": "Estimate monthly payments at a new Canadian fixed mortgage rate. Compare renewal quotes, interest, fees and the balance owing over the same term or comparison period.",
   "category": "money",
   "tags": [
     "mortgage",

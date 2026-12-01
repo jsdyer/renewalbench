@@ -6,6 +6,8 @@
 Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. A separate payment-scenario panel compares your own assumed current/renewal rates at the same balance and amortization without changing any written offer.
 <!-- /coolcode:guide -->
 
+The first-screen payment example uses the same $400,000 balance, 240 months and 4% to 5% fixed-rate scenario as the editable payment panel. The comparison excludes taxes and insurance.
+
 ## Use your own offers
 
 1. Enter the starting balance, renewal/advance date, remaining amortization in months, and common comparison horizon. For example, 240 months means 20 years. A 36-month and 60-month offer can both be compared for 36 months; this does **not** value the following 24 months or imply the longer contract ends then.

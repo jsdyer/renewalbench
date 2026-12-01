@@ -84,6 +84,7 @@ def build(root=ROOT):
         case_page = case_page.replace('content="' + escape(tool["description"], quote=True) + '"', 'content="' + escape(case["description"], quote=True) + '"', 1)
         case_page = case_page.replace("<body ", '<body data-use-case="' + escape(case["slug"], quote=True) + '" ', 1)
         case_links = '<p class="case-description">' + escape(case["description"]) + '</p><p class="task-links"><a href="#workspace">Compare my renewal quotes</a><a href="./">Open ' + escape(tool["title"]) + '</a></p>'
+        case_page = re.sub(r'<p class="intro" data-renewal-intro>.*?</p>', '', case_page, count=1)
         case_page = re.sub(r'<p class="task-links" data-task-links>.*?</p>', lambda _: case_links, case_page, count=1)
         (stage / filename).write_text(add_search_metadata(case_page, case_tool, category="FinanceApplication"), encoding="utf-8")
         page = add_search_metadata(page, tool, category="FinanceApplication")
