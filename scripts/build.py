@@ -87,8 +87,18 @@ def build(root=ROOT):
         case_page = re.sub(r'<p class="intro" data-renewal-intro>.*?</p>', '', case_page, count=1)
         case_page = re.sub(r'<p class="task-links" data-task-links>.*?</p>', lambda _: case_links, case_page, count=1)
         (stage / filename).write_text(add_search_metadata(case_page, case_tool, category="FinanceApplication"), encoding="utf-8")
+        start, panel = page.split("<!-- payment-scenarios -->", 1)
+        panel, end = panel.split("<!-- /payment-scenarios -->", 1)
+        page = (start + end).replace('<div class="notice">', panel + '<div class="notice">', 1)
         page = add_search_metadata(page, tool, category="FinanceApplication")
         index.write_text(page, encoding="utf-8")
+        if on_coolcode:
+            base = "https://coolcode.ca" + tool["url"]
+            urls = [base, base + filename]
+            locs = "".join("<url><loc>" + escape(url) + "</loc></url>" for url in urls)
+            (stage / "sitemap.xml").write_text(
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + locs + '</urlset>',
+                encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)
