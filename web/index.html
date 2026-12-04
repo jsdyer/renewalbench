@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Canadian mortgage renewal calculator · Compare payments at different rates · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Canadian mortgage renewal calculator · Compare payments and offers</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./shock-ui.mjs"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -45,9 +45,18 @@
       <fieldset id="scenario-controls" class="local-controls" disabled>
       <div class="rate-fields">
         <label>Scenario balance · CAD<input name="scenarioBalance" inputmode="decimal" value="400000"></label>
-        <label>Remaining amortization · months<input name="scenarioMonths" type="number" min="1" max="480" step="1" value="240"></label>
+        <label>Remaining amortization · months<input aria-describedby="years-left" name="scenarioMonths" type="number" min="1" max="480" step="1" value="240"></label>
         <label>Current nominal annual rate · %<input name="scenarioOldRate" inputmode="decimal" value="4"></label>
         <label>Scenario nominal annual rate · %<input name="scenarioNewRate" inputmode="decimal" value="5"></label>
+      </div>
+      <p id="years-left" class="muted"></p>
+      <div class="year-shortcuts" role="group" aria-label="Set remaining amortization in years">
+        <span>Set years left</span>
+        <button type="button" class="secondary" data-years="10">10</button>
+        <button type="button" class="secondary" data-years="15">15</button>
+        <button type="button" class="secondary" data-years="20">20</button>
+        <button type="button" class="secondary" data-years="25">25</button>
+        <button type="button" class="secondary" data-years="30">30</button>
       </div>
       <p><button type="submit" class="primary">Calculate payment scenario</button></p>
       </fieldset>

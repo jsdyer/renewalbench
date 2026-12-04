@@ -31,3 +31,6 @@ h1 { overflow-wrap: anywhere; }
 @media print{#rate-plot .curve-line{stroke:#183d33}#payment-curve{print-color-adjust:exact}}
 
 .local-controls{min-width:0;border:0;margin:0;padding:0}
+
+.year-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.9rem}
+.year-shortcuts button{min-width:44px;min-height:44px;padding:.4rem}

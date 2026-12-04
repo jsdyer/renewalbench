@@ -112,6 +112,26 @@ function calculate() {
   }
 }
 
+const months = form.elements.scenarioMonths;
+function describeTimeLeft() {
+  const count = months.valueAsNumber;
+  const years = Math.floor(count / 12);
+  const rest = count % 12;
+  const parts = [];
+  if (years) parts.push(`${years} year${years === 1 ? '' : 's'}`);
+  if (rest) parts.push(`${rest} month${rest === 1 ? '' : 's'}`);
+  document.querySelector('#years-left').textContent = months.validity.valid && count > 0
+    ? `Time left to pay off the mortgage · ${parts.join(' and ')}` : '';
+}
+months.addEventListener('input', describeTimeLeft);
+describeTimeLeft();
+for (const button of form.querySelectorAll('[data-years]')) {
+  button.addEventListener('click', () => {
+    months.value = Number(button.dataset.years) * 12;
+    describeTimeLeft();
+    calculate();
+  });
+}
 form.addEventListener('submit', event => {event.preventDefault(); calculate();});
 form.addEventListener('input', () => {
   scenario = null;

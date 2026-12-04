@@ -40,6 +40,12 @@ def main():
                 expect(page.locator('#previous-rate')).to_be_disabled()
                 page.locator('#next-rate').click()
                 assert page.locator('#inspect-rate option:checked').inner_text() == '4.5%'
+                page.locator('[data-years="15"]').click()
+                expect(page.locator('[name=scenarioMonths]')).to_have_value('180')
+                expect(page.locator('#rate-scenario-result')).to_be_visible()
+                page.locator('[name=scenarioMonths]').fill('181')
+                expect(page.locator('#years-left')).to_contain_text('15 years and 1 month')
+                page.locator('[data-years="20"]').click()
                 page.locator('[name=scenarioNewRate]').fill('6')
                 expect(page.locator('#rate-scenario-result')).to_be_hidden()
                 page.get_by_role('button',name='Calculate payment scenario',exact=True).click()
