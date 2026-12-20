@@ -102,3 +102,7 @@ This panel does not alter workspace offers, project a quoted rate past its term,
 ## Ready-to-use example
 
 [What Does an Extra $100 per Mortgage Payment Save?](https://coolcode.ca/renewalbench/monthly-prepayments.html) opens this scenario in the same tool. Compare two examples of the same $400,000 fixed-rate mortgage. The second adds $100 to every monthly payment. Inspect the interest paid and balance owing after three years, then enter your own terms and permitted prepayments.
+
+### From monthly payment to written offers
+
+After calculating a payment change, **Copy balance and months to offers** fills only the starting balance and remaining months. Review your separate rates, dates, terms, fees and comparison period before recalculating. **Undo copy** restores both prior fields until you edit the offer workspace. Neither action saves anything to the device.

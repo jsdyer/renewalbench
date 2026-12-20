@@ -58,6 +58,7 @@ function write(w) {
   changed();
 }
 function changed() {
+  $('#copy-summary').hidden=true;
   comparison=null; $('#results').hidden=true; $('#schedule-content').hidden=true; $('#schedule-empty').hidden=false; $('#report').disabled=true;
   $('#status').textContent='Ready to compare. Recalculate after editing.'; $('#status').className='';
 }
@@ -112,10 +113,34 @@ $('#export').addEventListener('click',()=>storageAction(()=>{download('renewalbe
 $('#import').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>1000000)throw new Error('Use a workspace JSON file smaller than 1 MB.');const w=normalizeWorkspace(JSON.parse(await file.text()));write(w);showView('compare');$('#storage-status').textContent='Workspace imported. Nothing was saved automatically.';}catch(err){$('#storage-status').textContent=`Import rejected: ${err.message} Your current workspace is unchanged.`;}finally{e.target.value='';}});
 $('#report').addEventListener('click',()=>{if(comparison)download('renewalbench-report.txt','text/plain;charset=utf-8',reportText(read(),comparison));});
 $('#example').addEventListener('click',()=>{if(example){write(structuredClone(example));showView('compare');$('#storage-status').textContent='Invented example restored in this tab. Saved workspace unchanged.';}});
+// The monthly calculator and the detailed offers remain independent unless
+// the visitor explicitly copies these two inputs from a calculated scenario.
+const fields = ['principal','amortizationMonths'].map(name=>$('#workspace [name='+name+']'));
+let priorBasis;
+function enterBasis(values) {
+  showView('compare');
+  fields.forEach((field,i)=>{field.value=values[i];});
+  changed();
+  fields[0].focus({preventScroll:true});
+  $('#workspace').scrollIntoView({block:'start'});
+}
+$('#copy-basis').addEventListener('click',()=>{
+  if($('#rate-scenario-result').hidden)return;
+  priorBasis=fields.map(field=>field.value);
+  enterBasis(['scenarioBalance','scenarioMonths'].map(name=>String(Number($('[name='+name+']').value))));
+  $('#copy-status').textContent='Balance and remaining months copied. Review the offers, then recalculate.';
+  $('#copy-summary').hidden=false;
+});
+$('#undo-copy').addEventListener('click',()=>{
+  if(priorBasis && !$('#copy-summary').hidden)enterBasis(priorBasis);
+});
+for(const link of document.querySelectorAll('a[href="#workspace"]')){
+  link.addEventListener('click',()=>showView('compare'));
+}
 document.querySelector('#offer-controls').disabled = false;
 try {const r=await fetch('./data/example.json');if(!r.ok)throw new Error('Example could not load.');example=normalizeWorkspace(await r.json());
 if (document.body.dataset.useCase === 'monthly-prepayments') {
   const baseline = {...example.quotes[0], name:'Regular monthly payments', upfrontFees:'0'};
   example.quotes = [baseline, {...baseline, name:'Extra $100 per month', extraPayment:'100'}];
 }
-write(structuredClone(example));calculate();}catch(e){$('#status').textContent=`Could not initialize: ${e.message} Reload to retry.`;$('#status').className='error';}
+write(structuredClone(example));calculate();$('#copy-basis').disabled=false;}catch(e){$('#status').textContent=`Could not initialize: ${e.message} Reload to retry.`;$('#status').className='error';}
