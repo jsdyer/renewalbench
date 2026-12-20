@@ -6,7 +6,7 @@ header { border:0; padding-block:1rem; }
 .hero::after { content:""; background:url(./plan.svg) center / contain no-repeat; align-self:stretch; min-height:13rem; }
 .hero .eyebrow { color:#98eddd; margin:0; font:bold .8rem ui-monospace,monospace; letter-spacing:.16em; }
 .hero h1 { margin:.55rem 0; font-size:clamp(2.1rem,4.25vw,3.6rem); font-weight:710; letter-spacing:-.042em; text-wrap:balance; }
-.hero .intro, .hero p.case-description { color:white; font-size:1rem; line-height:1.48; margin:.8rem 0; }
+.hero .intro, .hero > div p.case-description:not(.intro) { color:white; font-size:1rem; line-height:1.48; margin:.8rem 0; }
 .hero .intro strong { color:#ffda89; }
 .hero .task-links { margin:0; gap:.5rem 1.25rem; }
 .hero .task-links a { color:#fff; font-size:.92rem; }
@@ -28,19 +28,22 @@ header { border:0; padding-block:1rem; }
 #edit-basis strong { color:var(--green); }
 .tabs button { min-height:44px; }
 @media(max-width:870px) {
- .hero { display:block; }
- .hero::after { min-height:0; }
- .hero .eyebrow,.hero h1 { max-width:62%; }
- .hero::before { background:url(./plan.svg) right .6rem top 1rem/37% auto no-repeat,linear-gradient(90deg,#94dbff19 1px,transparent 1px),linear-gradient(#94dbff19 1px,transparent 1px); background-size:37% auto,20px 20px,20px 20px; }
+ .hero { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); align-items:center; gap:.43rem .6rem; }
+ .hero > div:first-child { display:contents; }
+ .hero::after { grid-area:1/2/3/3; min-height:0; }
+ .hero .eyebrow, .hero h1 { grid-column:1; margin:0; }
+ .hero h1 { overflow-wrap:anywhere; }
+ .hero .intro, .hero .task-links, .hero .case-description { grid-column:1/-1; }
+ .hero .intro { margin:.1rem 0; }
 }
 @media(max-width:570px) {
  main,header { padding-inline:.8rem; }
  header { gap:.45rem; padding-block:.8rem; }
  .hero { padding:1rem; }
- .hero h1 { font-size:clamp(1.6rem,6.6vw,2rem); max-width:67%; }
- .hero::before { background-position:right .18rem top 1.7rem,0 0,0 0; }
+ .hero h1 { font-size:clamp(1.6rem,6.6vw,2rem); }
+
  .hero .task-links { flex-direction:column; align-items:start; gap:.6rem; }
- .hero .intro, .hero p.case-description { font-size:.93rem; }
+ .hero .intro, .hero > div p.case-description:not(.intro) { font-size:.93rem; }
  .hero .task-links a { font-size:.865rem; }
  .rate-scenarios { margin-top:1.1rem; }
  .tabs { display:grid; grid-template-columns:repeat(3,1fr); align-items:stretch; gap:.25rem; }
