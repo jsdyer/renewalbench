@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Mortgage switch calculator Canada · Cash back and early exit costs</title>
+<link rel="stylesheet" href="./switching.css"><link rel="icon" href="./key.svg" type="image/svg+xml">
+<script type="module" src="./switching.mjs"></script>{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a href="#main" class="skip">Skip to calculator</a>
+<header><a href="./">← Renewal Bench</a><a href="#method">Math and sources</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main id="main" data-no-coolcode-discovery>
+<div class="hero">
+  <div><span class="tag">Canada · Fixed-rate mortgages</span>
+    <h1>Is it worth switching lenders?</h1>
+    <p>A lower payment can come with a catch. Pick the month you might sell and compare the interest, fees and cash back you’d actually keep.</p>
+    <p class="privacy" data-coolcode-commitments>Free · No account or ads · Your figures stay in this tab</p>
+  </div>
+  <div class="art" aria-hidden="true"><div></div></div>
+</div>
+<noscript><style>.bar{display:none}</style></noscript>
+<div class="bar">
+ <p id="origin">Loading the fictional example…</p>
+ <div class="buttons"><button id="clear" type="button">Use my quotes</button><button id="reset" type="button">Reset example</button><a href="#offers">Edit offers ↓</a></div>
+</div>
+<noscript><p>A fictional $400,000 loan with 20 years left has a 4.39% renewal offer and a 4.19% switch offer, both for three years. The switch costs $2,000 and includes $1,500 repayable if you sell before month 24. With identical early break charges, renewing costs $1,220.17 less at month 12. Switching costs $1,045.12 less at month 24. Enable JavaScript to change the inputs.</p></noscript>
+<div class="layout" id="desk" hidden>
+ <div id="output">
+  <p id="error" role="alert" hidden></p>
+  <div id="valid">
+   <section class="sheet summary" id="result" tabindex="-1">
+    <div class="between"><label for="exit">Sale after payment</label><span id="date"></span></div>
+    <div class="scrub"><button type="button" id="earlier" aria-label="One month earlier">−</button>
+     <input id="exit" type="range" min="1" max="36" step="1" value="12">
+     <button type="button" id="later" aria-label="One month later">+</button><output for="exit" id="month"></output></div>
+    <div class="buttons" id="jumps" aria-label="Jump to month"></div>
+    <div class="headline"><h2 aria-live="polite" id="verdict"></h2><p id="why"></p><p id="cash-note"></p><p id="headroom"></p></div>
+    <div id="missing" hidden></div>
+    <div class="between"><h3>Who comes out ahead?</h3><span class="tag">By exit month</span></div>
+    <figure>
+      <figcaption id="legend">Bars show savings in CAD. Select a month in the chart or use the slider.</figcaption>
+      <div class="plot"><span class="renew">Renew</span>
+        <svg id="chart" viewBox="0 0 568 168" role="img" aria-labelledby="chart-title chart-desc"></svg>
+        <span class="switch">Switch</span></div>
+      <div class="between"><span>Month 1</span><span id="last"></span></div>
+    </figure>
+    <div id="bands"></div><p id="range-note"></p>
+    <p id="boundaries"></p>
+    <p class="jump"><a href="#offers">Edit both offers ↓</a> · <a href="#math">See the dollars ↓</a></p>
+   </section>
+   <section class="sheet" id="math">
+     <h2>Follow the money</h2>
+     <p id="asof"></p>
+     <table><caption>Canadian dollars · same sale date</caption>
+       <thead><tr><th>Cost</th><th>Renew</th><th>Switch</th></tr></thead><tbody id="amounts"></tbody>
+     </table>
+     <p id="credit-check"></p>
+     <details><summary>Every month in this comparison</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Estimated costs by month">
+       <table><thead><tr><th>Month</th><th>Renew</th><th>Switch</th><th>Lower cost</th></tr></thead><tbody id="series"></tbody></table>
+      </div>
+     </details>
+   </section>
+  </div>
+ </div>
+ <div class="editor">
+  <form id="offers" class="sheet" autocomplete="off">
+   <div class="between"><h2>Your two offers</h2><span class="tag">CAD</span></div>
+   <p>Compare monthly principal and interest payments. Use written quotes. Enter 0 for a confirmed zero cost.</p>
+   <div class="common">
+    <label>Loan balance<input id="principal" inputmode="decimal"></label>
+    <label>Months left to repay<input id="amortizationMonths" inputmode="numeric"></label>
+   </div>
+   <label>Renewal date<input type="date" id="startDate"></label>
+   <div id="rates"></div>
+   <details id="costs-open">
+    <summary>Switching and setup costs</summary>
+    <p>Count only the part you pay. Enter fees added to the loan once, in their own row. Blank upfront fees leave the total unresolved. Use 0 for financed fees if none are added to the loan.</p>
+    <div id="costs"></div>
+   </details>
+   <details id="bonus-open" open>
+    <summary>Cash back and repayment</summary>
+    <p>Count the amount received at renewal. For each offer, use the repayment rule in the contract.</p>
+    <div id="cash"></div>
+    <p>“Repay all” or “Repay fixed” applies until release. The release month is the first payment after which you can keep everything. For a three-year obligation, enter 36. Prorating assumes equal monthly reductions.</p>
+   </details>
+   <details id="exit-open" open>
+    <summary>Breaking the mortgage</summary>
+    <p>Ask for each lender’s charge on the planned payout date. A one-date quote leaves other early months open. “Flat test” uses the same charge in every early month. It is a scenario, not a prediction.</p>
+    <div id="charges"></div>
+    <p>Include exit paperwork and discharge fees even at maturity if applicable. Keep them separate from charges for breaking early.</p>
+   </details>
+   <button type="submit" class="primary">View comparison ↑</button>
+   <p id="form-error" role="status"></p>
+  </form>
+  <section class="sheet" id="files">
+    <h2>Take it with you</h2>
+    <p>Files include your financial figures. Save the switch comparison as JSON to reopen here. You can also load two standard monthly offers exported from <a href="./#workspace">Renewal Bench</a>.</p>
+    <div class="buttons">
+     <button id="save" type="button">Save JSON</button>
+     <label class="button">Open JSON<input id="load" type="file" accept=".json,application/json"></label>
+     <button id="csv" type="button">Monthly CSV</button>
+     <button id="report" type="button">Text report</button>
+     <button id="print" type="button">Print</button>
+    </div>
+    <p id="file-status" role="status"></p>
+  </section>
+ </div>
+</div>
+<section class="sheet" id="method">
+ <h2>How to read this comparison</h2>
+ <div class="notes">
+  <div>
+   <h3>Same date, same starting loan</h3>
+   <p>At renewal, compare two new fixed-rate terms. Assume you sell and repay the balance immediately after a monthly payment. The chart stops at the earlier maturity or the end of amortization, whichever comes first. If terms differ, one contract may still have an early break charge at that point.</p>
+   <p>Borrowing cost = interest + upfront and financed fees + exit fees and break charge − eligible cash back + cash back repaid. Principal reductions affect the balance you settle at sale. They are not interest costs.</p>
+   <p>The chart compares the two costs every month. A switch saving of $0 marks a tie. A change of leader can fall between months, and bonus rules can make the cost jump. No daily crossover is implied.</p>
+  </div>
+  <div>
+   <h3>Check your agreement</h3>
+   <p>This assumes cash back at funding. Full and fixed repayments apply before the release month. Prorated repayment = bonus × months left to release ÷ release month, rounded to cents. If the rule is unknown, the model assumes nothing to repay at the stated term end. It cannot model obligations beyond that term.</p>
+   <p>Confirm eligibility, discharge costs, whether you can transfer the mortgage to another property and the actual break penalty before deciding. An unconfirmed amount prevents a final cost comparison for affected months.</p>
+   <p>This estimate excludes taxes, insurance, discounting, future rates, moving costs and contract conditions you haven’t entered. It does not predict an interest rate differential or reproduce a payout statement.</p>
+  </div>
+ </div>
+ <details><summary>Monthly interest and payment formula</summary>
+  <p>With annual nominal rate j as a decimal, the monthly rate i is (1 + j ÷ 2)<sup>1/6</sup> − 1. This assumes semiannual compounding. The payment on starting debt D, including financed fees, over n months is D × i ÷ (1 − (1 + i)<sup>−n</sup>), or D ÷ n at zero interest. Payments and monthly interest round to cents. Month-end starts stay at month end.</p>
+  <p>For other frequencies, payment overrides, extra payments, lump sums or more than two quotes, use <a href="./#workspace">the full Renewal Bench workspace</a>.</p>
+ </details>
+ <h3>Sources and related tools</h3>
+ <p>Method reviewed December 21, 2026. The examples are fictional. This page has no live rate feed.</p>
+ <ul>
+  <li>Financial Consumer Agency of Canada · <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/renew-mortgage.html">renewal and switching costs</a>, <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/break-mortgage-contract.html">cash back at contract break</a> and <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/reduce-prepayment-penalties.html">prepayment penalties</a>.</li>
+  <li>RBC · <a href="https://www.rbcroyalbank.com/mortgages/cash-back-mortgage.html">one example of repayment based on the remaining term</a>. Your agreement determines the calculation.</li>
+  <li>Check <a href="./#rate-scenarios">your monthly payment change</a>, <a href="/bankrates/">the Bank of Canada rate history</a> or <a href="/accountcheck/">the cost of a bank account required for a discount</a>.</li>
+ </ul>
+ <p>Editing stays in tab memory. Only you can choose to save or print a file. The shared CoolCode counter receives the tool ID, never your quotes.</p>
+</section>
+<pre id="printed"></pre>
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source and instructions</a>{{ISSUE_LINK}}</footer>
+</body></html>

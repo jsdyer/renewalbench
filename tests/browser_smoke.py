@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright, expect
+from browser_switch import switching
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -151,6 +152,7 @@ def main():
                 assert case_page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/renewalbench/monthly-prepayments.html'
                 assert case_page.locator('h1').inner_text() in case_page.title()
                 assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                switching(browser,f'http://127.0.0.1:{server.server_port}/renewalbench/',screenshots,temporary)
                 browser.close()
             print('Browser checks passed: quotes, validation, lumps, save/load, JSON/CSV/report, safe text, all mobile views')
         finally:

@@ -75,6 +75,18 @@ def build(root=ROOT):
             page = page.replace(placeholder, markup if on_coolcode else "")
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        switch_file = 'switching-costs.html'
+        switch_tool = {**tool, 'title': 'Canadian mortgage switching cost calculator',
+                       'description': 'Compare two fixed mortgage offers in Canada. See when switching saves money after legal fees, cash back repayment and quoted early exit charges.',
+                       'url': tool['url'] + switch_file}
+        switching = (stage / switch_file).read_text(encoding='utf-8')
+        for token, key in {'DESCRIPTION': 'description', 'TOOL_ID': 'id', 'SOURCE_URL': 'source'}.items():
+            switching = switching.replace('{{' + token + '}}', escape(switch_tool[key], quote=True))
+        for placeholder, markup in reporting.items():
+            switching = switching.replace(placeholder, markup if on_coolcode else '')
+        if '{{' in switching:
+            raise ValueError('Unresolved switching page placeholder')
+        (stage / switch_file).write_text(add_search_metadata(switching, switch_tool, category='FinanceApplication'), encoding='utf-8')
         case = json.loads((stage / "use-case.json").read_text(encoding="utf-8"))
         filename = case["slug"] + ".html"
         case_tool = {**tool, "title": case["title"], "description": case["description"],
@@ -93,8 +105,13 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool, category="FinanceApplication")
         index.write_text(page, encoding="utf-8")
         if on_coolcode:
+            for target in [index, stage / filename, stage / switch_file]:
+                share = ('<meta property="og:image" content="https://coolcode.ca' + tool["url"] +
+                         'share.png"><meta property="og:image:alt" content="A house on the Renewal Bench blueprint with a gold key">'
+                         '<meta name="twitter:card" content="summary_large_image">')
+                target.write_text(target.read_text(encoding='utf-8').replace('</head>', share + '</head>'), encoding='utf-8')
             base = "https://coolcode.ca" + tool["url"]
-            urls = [base, base + filename]
+            urls = [base, base + filename, base + switch_file]
             locs = "".join("<url><loc>" + escape(url) + "</loc></url>" for url in urls)
             (stage / "sitemap.xml").write_text(
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + locs + '</urlset>',

@@ -48,6 +48,20 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_switching_page_is_discoverable_at_a_project_subpath(self):
+        build(self.root)
+        site = self.root / "dist"
+        page = (site / "switching-costs.html").read_text()
+        url = "https://coolcode.ca/renewalbench/switching-costs.html"
+        self.assertIn('href="./switching-costs.html"', (site / "index.html").read_text())
+        self.assertIn(url, (site / "sitemap.xml").read_text())
+        self.assertIn('<link rel="canonical" href="' + url + '">', page)
+        self.assertIn('<meta property="og:url" content="' + url + '">', page)
+        self.assertIn('property="og:image"', page)
+        self.assertIn("FinanceApplication", page)
+        self.assertTrue((site / "share.png").is_file())
+        self.assertNotIn("{{", page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

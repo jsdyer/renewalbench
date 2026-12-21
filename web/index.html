@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Canadian mortgage renewal calculator · Compare payments and offers</title>
-<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./blueprint.css?v=tablet"><script type="module" src="./app.mjs?v=offer"></script><script type="module" src="./shock-ui.mjs"></script>{{VISIT_COUNTER}}
+<link rel="icon" href="./key.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./blueprint.css?v=tablet"><script type="module" src="./app.mjs?v=offer"></script><script type="module" src="./shock-ui.mjs"></script>{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
@@ -12,7 +12,7 @@
 <section class="hero"><div>
   <p class="eyebrow">{{TITLE}}</p><h1>Canadian mortgage renewal calculator</h1>
   <p class="intro" data-renewal-intro>With $400,000 owing and 20 years left, an example fixed rate of 5% gives a monthly payment of <strong>$2,628.50</strong>. At 4% it’s $2,416.99, a difference of <strong>$211.51 a month</strong>.</p>
-  <p class="task-links" data-task-links><a href="#rate-scenarios">Calculate my monthly payment change</a><a href="#workspace">Compare my renewal quotes</a><a href="./monthly-prepayments.html">See what an extra $100 per payment saves</a></p>
+  <p class="task-links" data-task-links><a href="#rate-scenarios">Calculate my monthly payment change</a><a href="#workspace">Compare my renewal quotes</a><a href="./switching-costs.html">Is switching worth it after cash back and exit fees?</a><a href="./monthly-prepayments.html">See what an extra $100 per payment saves</a></p>
 </div></section>
 <div class="notice"><strong>Example workspace.</strong> The starting offers are invented, not current lender rates. Replace every amount with your own quote. Zero fees and penalties mean none included, not confirmed free.</div>
 <div class="hero-note" id="edit-basis"><strong>What you’ll need</strong><p>Your balance at renewal, remaining amortization and quoted fixed rate. For an offer comparison, include the term and any fees.</p><small>Private calculation · Canadian dollars</small></div>
@@ -90,7 +90,7 @@
   <p><a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/renew-mortgage.html">FCAC’s guide to mortgage renewal</a> · <a href="https://coolcode.ca/bankrates/">Canadian policy rate history</a></p>
 </section>
 <!-- /payment-scenarios -->
-<section class="workspace-tools panel"><div><h2>Keep your working notes</h2><p>Nothing saves automatically. JSON reopens the complete workspace; the text report is easy to share privately.</p></div><div class="actions"><button id="save" class="secondary" type="button">Save on this device</button><button id="load" class="secondary" type="button">Load saved</button><button id="forget" class="quiet" type="button">Forget saved</button><button id="export" class="secondary" type="button">Export JSON</button><label class="file-button">Import JSON<input id="import" type="file" accept=".json,application/json"></label><button id="report" class="secondary" type="button" disabled>Download report</button><button id="example" class="quiet" type="button">Reset to example</button></div><p id="storage-status" role="status" aria-live="polite"></p></section>
+<section class="workspace-tools panel"><div><h2>Keep your working notes</h2><p>Nothing saves automatically. Reopen this workspace with JSON or bring two standard monthly offers into the <a href="./switching-costs.html">switching calculator</a> to check the cost of an early sale.</p></div><div class="actions"><button id="save" class="secondary" type="button">Save on this device</button><button id="load" class="secondary" type="button">Load saved</button><button id="forget" class="quiet" type="button">Forget saved</button><button id="export" class="secondary" type="button">Export JSON</button><label class="file-button">Import JSON<input id="import" type="file" accept=".json,application/json"></label><button id="report" class="secondary" type="button" disabled>Download report</button><button id="example" class="quiet" type="button">Reset to example</button></div><p id="storage-status" role="status" aria-live="polite"></p></section>
 <aside class="privacy"><strong>Your quotes stay in this browser.</strong> No lender or analytics service receives your balances, offers or files. The shared CoolCode counter records aggregate tool opens only. Deliberate device saves use this browser's storage; downloaded files contain your entered details. On shared devices, use Forget saved when finished.</aside>
 <noscript><p>This tool requires JavaScript for private calculations.</p></noscript>
 </main><footer><a href="https://coolcode.ca/">More useful tools at CoolCode</a><span>Built for careful comparisons.</span>{{ISSUE_LINK}}</footer>

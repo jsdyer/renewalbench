@@ -1,0 +1,21 @@
+{
+  "schema": "coolcode.renewalbench.switching.v1",
+  "principal": "400000",
+  "amortizationMonths": "240",
+  "startDate": "2027-01-01",
+  "month": "12",
+  "offers": [
+    {
+      "annualRate": "4.39", "termMonths": "36",
+      "legal": "0", "appraisal": "0", "transfer": "0", "other": "0", "financed": "0",
+      "cash": "0", "eligibility": "yes", "rule": "keep", "release": "", "portion": "",
+      "penalty": "scenario", "charge": "2000", "quoteDate": "", "exitFees": "0"
+    },
+    {
+      "annualRate": "4.19", "termMonths": "36",
+      "legal": "900", "appraisal": "350", "transfer": "450", "other": "300", "financed": "0",
+      "cash": "1500", "eligibility": "yes", "rule": "full", "release": "24", "portion": "",
+      "penalty": "scenario", "charge": "2000", "quoteDate": "", "exitFees": "0"
+    }
+  ]
+}
