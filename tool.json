@@ -1,7 +1,7 @@
 {
   "id": "renewalbench",
   "title": "Renewal Bench",
-  "description": "Compare Canadian fixed mortgage offers, monthly payments and the cost of switching lenders. Check how an early sale affects fees and cash back.",
+  "description": "Compare Canadian fixed mortgage offers, payments and switching costs. Explore quarterly mortgage arrears in a separate historical view.",
   "category": "money",
   "tags": [
     "mortgage",
@@ -15,7 +15,13 @@
     "cash back mortgage",
     "break penalty",
     "clawback",
-    "mortgage transfer costs"
+    "mortgage transfer costs",
+    "CMHC",
+    "Equifax",
+    "delinquency",
+    "arrears",
+    "mortgages past due",
+    "90 days"
   ],
   "icon": "wallet",
   "url": "/renewalbench/",
@@ -23,7 +29,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "Your fixed-rate quotes, cash back conditions and prepayment charges are calculated in this tab. No live lender rates are used."
+    "mode": "mixed",
+    "detail": "Offers are calculated locally. A separate historical comparison uses CMHC’s quarterly mortgage delinquency publication based on Equifax Canada data."
   }
 }

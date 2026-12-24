@@ -87,6 +87,18 @@ def build(root=ROOT):
         if '{{' in switching:
             raise ValueError('Unresolved switching page placeholder')
         (stage / switch_file).write_text(add_search_metadata(switching, switch_tool, category='FinanceApplication'), encoding='utf-8')
+        arrears_file = 'arrears.html'
+        arrears_tool = {**tool, 'title': 'Quarterly mortgage arrears by area',
+                        'description': 'Compare mortgage loans at least 90 days past due in Canada, provinces and selected metropolitan areas across the same quarter in different years.',
+                        'url': tool['url'] + arrears_file}
+        arrears = (stage / arrears_file).read_text(encoding='utf-8')
+        for token, key in {'DESCRIPTION':'description','TOOL_ID':'id','SOURCE_URL':'source'}.items():
+            arrears = arrears.replace('{{' + token + '}}', escape(arrears_tool[key], quote=True))
+        for placeholder, markup in reporting.items():
+            arrears = arrears.replace(placeholder, markup if on_coolcode else '')
+        if '{{' in arrears:
+            raise ValueError('Unresolved arrears page placeholder')
+        (stage / arrears_file).write_text(add_search_metadata(arrears, arrears_tool, category='FinanceApplication'), encoding='utf-8')
         case = json.loads((stage / "use-case.json").read_text(encoding="utf-8"))
         filename = case["slug"] + ".html"
         case_tool = {**tool, "title": case["title"], "description": case["description"],
@@ -105,13 +117,13 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool, category="FinanceApplication")
         index.write_text(page, encoding="utf-8")
         if on_coolcode:
-            for target in [index, stage / filename, stage / switch_file]:
+            for target in [index, stage / filename, stage / switch_file, stage / arrears_file]:
                 share = ('<meta property="og:image" content="https://coolcode.ca' + tool["url"] +
                          'share.png"><meta property="og:image:alt" content="A house on the Renewal Bench blueprint with a gold key">'
                          '<meta name="twitter:card" content="summary_large_image">')
                 target.write_text(target.read_text(encoding='utf-8').replace('</head>', share + '</head>'), encoding='utf-8')
             base = "https://coolcode.ca" + tool["url"]
-            urls = [base, base + filename, base + switch_file]
+            urls = [base, base + filename, base + switch_file, base + arrears_file]
             locs = "".join("<url><loc>" + escape(url) + "</loc></url>" for url in urls)
             (stage / "sitemap.xml").write_text(
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + locs + '</urlset>',

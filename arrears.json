@@ -1,0 +1,6 @@
+{
+  "source":"https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas",
+  "minimum_areas":45,
+  "shortcuts":["Canada","Halifax","Toronto","Montréal","Vancouver"],
+  "baseline_years":[2019,2025]
+}

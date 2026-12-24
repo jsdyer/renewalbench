@@ -1,15 +1,24 @@
 # Renewal Bench
 
-[Open Renewal Bench](https://coolcode.ca/renewalbench/) — a private Canadian fixed-rate mortgage renewal workspace. Enter up to eight written offers and compare payments, interest, fees and debt remaining on the **same date**. There are no live lender rates, accounts, API keys, data collectors or scheduled refreshes.
+[Open Renewal Bench](https://coolcode.ca/renewalbench/) — a private Canadian fixed-rate mortgage renewal workspace. Enter up to eight written offers and compare payments, interest, fees and debt remaining on the **same date**. The calculators use local inputs and no live lender rates. A separate public-data page compares mortgage arrears.
 
 <!-- coolcode:guide -->
 Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate.
 
 
 Try the switching calculator with a sale after payment 23. Renewing at 4.39% costs $518.06 less than switching to 4.19%. Advance to payment 24, when the fictional $1,500 cash back becomes yours to keep. Switching now costs $1,045.12 less. Replace the example fees with written amounts. Clear a break charge to see which dates need a lender quote.
+Open Mortgage arrears to compare the past-due share in your area with Canada and the same quarter in 2019 and 2025. Each basis point of change corresponds to one mortgage per 10,000. This comparison stays separate from your private quotes.
 <!-- /coolcode:guide -->
 
-The first-screen payment example uses the same $400,000 balance, 240 months and 4% to 5% fixed-rate scenario as the editable payment panel. The comparison excludes taxes and insurance. On the main calculator, the payment curve comes before the offer form. The prepayment example opens with the two offers. The horizontal axis follows the actual rate intervals. The dashed zero line marks the current monthly payment. Chart points, the keyboard-accessible rate selector and the exact-value table all use the same cent-rounded monthly payment estimates. Editing a scenario clears the old result until recalculation. All three calculator pages appear in the project sitemap.
+The first-screen payment example uses the same $400,000 balance, 240 months and 4% to 5% fixed-rate scenario as the editable payment panel. The comparison excludes taxes and insurance. On the main calculator, the payment curve comes before the offer form. The prepayment example opens with the two offers. The horizontal axis follows the actual rate intervals. The dashed zero line marks the current monthly payment. Chart points, the keyboard-accessible rate selector and the exact-value table all use the same cent-rounded monthly payment estimates. Editing a scenario clears the old result until recalculation. The three calculators and the historical comparison appear in the project sitemap.
+
+## [Mortgage arrears by area](https://coolcode.ca/renewalbench/arrears.html)
+
+[The published quarterly series](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas) uses Equifax Canada data for Canada, the provinces and selected metropolitan areas. The first saved comparison covers 56 quarters from 2012 Q3 through 2026 Q2 across 45 areas. The release was published November 27, 2026. We use observed quarters only. Data are unadjusted for seasonality. Reporting revisions cover 2019 through 2022 and exclude earlier quarters.
+
+The unit is mortgage loans at least 90 days past due per 10,000 mortgages. Multiply the source percentage by 100. A movement of one loan per 10,000 is one basis point, or 0.01 percentage point. This is a rate, not an estimate of the actual number of delinquent loans. The selected quarter is compared with the same quarter in previous years. The national benchmark comes from the published national figure. Area-level trends cannot predict an individual outcome. The page never loads the calculator workspace or passes financial inputs to a publisher.
+
+Adapted from Canada Mortgage and Housing Corporation, Mortgage Delinquency Rate: Canada, Provinces and CMAs, 2026 Q2. This does not constitute an endorsement by Canada Mortgage and Housing Corporation of this product. The historical comparison includes the applicable notice in each edition. See the [terms for using the data](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/cmhc-licence-agreement-use-of-data). The original workbook remains with its publisher.
 
 ## [Is it worth switching lenders?](https://coolcode.ca/renewalbench/switching-costs.html)
 
@@ -88,6 +97,7 @@ The built page fetches its bundled invented example. The shared CoolCode metrics
 No npm install or production dependency is needed. Use Node 24+ and Python 3.12+:
 
 ```sh
+python3 -m pip install -r requirements.txt
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
@@ -104,6 +114,10 @@ CHROMIUM_PATH="$(command -v google-chrome)" python3 tests/browser_smoke.py
 CI uses `ubuntu-24.04` and the runner's Google Chrome, checks desktop/mobile flows at a project subpath, and uploads screenshots. PRs check and build. Successful `main` builds deploy via GitHub Pages; set **Settings → Pages → Source → GitHub Actions**. Deploy only `dist/`; do not commit it or add a CNAME. Keep relative assets for `/renewalbench/`.
 
 ## Expand or customize
+
+For mortgage arrears, edit `arrears.json` and add a published name such as `"Winnipeg"` to `shortcuts`, or add a comparison year such as `2022` to `baseline_years`. The visitor can already choose every published area and earlier year for the same quarter. Review source changes and the data terms before changing the publication URL or lowering the minimum area threshold.
+
+With Python 3.11+ and curl, run `python3 -m pip install -r requirements.txt` then `python3 scripts/refresh_arrears.py`. The collector follows the publisher’s public download link, checks the workbook labels, quarter continuity, coverage and rate precision, then computes the area comparisons. The workbook itself is not committed. Each changed comparison receives a content-addressed edition under `web/arrears/archive/`. The index in `web/arrears/status.json` records the source checksum, publication date, quarter, area count and UTC check time. A failed validation keeps the earlier index in place. Older quarters in the first edition reflect figures published at the time of collection. Commit the configuration and archive updates together after testing and merge to main for GitHub Pages.
 
 Edit `web/data/switching.json` to change the two-offer example and starting sale month. Keep its named inputs and schema. Review the static worked example on the page, README and numeric test fixtures together after changes. The calculator caps the chart at the selected terms and computes every possible whole month, up to 120. Amend repayment choices in `web/switching-model.mjs`, interaction in `web/switching.mjs` and layout in `web/switching-costs.html` and `web/switching.css`. The share image is the 1200 by 630 Chromium screenshot of `scripts/share.html` at device scale 1, using the local blueprint and key artwork. No data refresh is required. Recheck linked lender and FCAC examples when reviewing the method.
 

@@ -153,6 +153,30 @@ def main():
                 assert case_page.locator('h1').inner_text() in case_page.title()
                 assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 switching(browser,f'http://127.0.0.1:{server.server_port}/renewalbench/',screenshots,temporary)
+                arrears=browser.new_page(viewport={'width':1280,'height':950})
+                arrears.on('pageerror',lambda e: errors.append(str(e)))
+                arrears.goto(f'http://127.0.0.1:{server.server_port}/renewalbench/')
+                arrears.click('.hero a[href="./arrears.html"]')
+                arrears.wait_for_selector('#app:not([hidden])',timeout=7000)
+                assert arrears.inner_text('#name')=='Canada'
+                arrears.select_option('#area','Toronto')
+                arrears.select_option('#end','2026Q2')
+                arrears.select_option('#base','2019Q2')
+                assert '2019' in arrears.inner_text('#change')
+                assert 'Toronto' in arrears.inner_text('#name')
+                assert 'per 10,000' in arrears.inner_text('#rate')
+                assert 'Equifax' in arrears.inner_text('#notes')
+                arrears.reload()
+                arrears.wait_for_selector('#app:not([hidden])')
+                assert arrears.input_value('#area')=='Toronto'
+                for w in [1280,390,320]:
+                    arrears.set_viewport_size({'width':w,'height':960})
+                    assert arrears.evaluate('document.documentElement.scrollWidth <= innerWidth'),w
+                    arrears.screenshot(path=screenshots/f'arrears-{w}.png')
+                arrears.locator('#ranking button').first.click()
+                arrears.click('a[href="./"]')
+                assert arrears.url.endswith('/renewalbench/')
+                assert not errors,errors
                 browser.close()
             print('Browser checks passed: quotes, validation, lumps, save/load, JSON/CSV/report, safe text, all mobile views')
         finally:

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Mortgage arrears by Canadian province and metro area · Renewal Bench</title>
+<link rel="icon" href="./key.svg" type="image/svg+xml"><link rel="stylesheet" href="./arrears.css">
+<script type="module" src="./arrears.mjs"></script>{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to comparison</a>
+<header><a href="./">← Renewal Bench</a><nav><a href="#archive">Archive</a><a href="#notes">Sources</a></nav></header>
+<main id="main">
+<section class="hero"><div>
+<p class="eyebrow">Quarterly history &nbsp; / &nbsp; 90+ days past due</p>
+<h1>Mortgage arrears</h1>
+<p class="intro">How often are mortgages at least 90 days past due? Compare your province or metro area with Canada and the same quarter in earlier years.</p>
+<p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></div>
+<div class="plan" aria-hidden="true"></div></section>
+<p id="status" role="status">Opening observed quarters…</p>
+<noscript>Enable JavaScript to explore the rates, or open the original publication below.</noscript>
+<div id="app" hidden>
+<div class="controls">
+<label>Province or metro area<select id="area"></select></label>
+<label>Observed quarter<select id="end"></select></label>
+<label>Same quarter in<select id="base"></select></label>
+<button class="primary" id="share">Copy link</button>
+</div>
+<div class="choices" id="shortcuts"></div>
+<section class="focus" aria-live="polite">
+<div><p class="eyebrow" id="period"></p><h2 id="name"></h2>
+<p id="rate"></p><p id="national"></p><p id="change"></p></div>
+<div id="references"></div></section>
+<p class="hint" id="scope"></p>
+<section class="box">
+<h2 id="trendTitle">Same quarter over time</h2>
+<p id="trendCaption" class="hint"></p>
+<div id="bars"></div>
+<p class="hint">Choose a row to change the baseline. Each bar starts at zero. The vertical mark shows Canada in that quarter.</p>
+</section>
+<section class="box">
+<div class="row"><h2>Compare areas</h2>
+<label>Show<select id="group"><option value="Provinces">Provinces</option><option value="Selected Metropolitan Areas">Metro areas</option></select></label></div>
+<p id="context" class="hint"></p>
+<div id="ranking"></div>
+</section>
+<section class="box">
+<h2>Planning a renewal?</h2>
+<p class="hint">An area’s past-due share cannot predict whether an individual household will miss payments. Use your own balance, amortization and written quotes to estimate payment changes.</p>
+<div class="inline"><a href="./">Open the private renewal calculator →</a><a href="./switching-costs.html">Compare switching costs →</a></div>
+</section>
+</div>
+<section id="archive">
+<div class="row"><h2>Saved comparisons</h2><label>Collection time<select id="edition"></select></label></div>
+<p class="hint" id="revision"></p>
+<p class="hint">Last successful check <span id="checked"></span> UTC. Earlier editions preserve calculations from the publication available on the capture date.</p>
+</section>
+<section id="notes">
+<h2>How to read the figures</h2>
+<p id="notice"></p>
+<p>Underlying data come from Equifax Canada. The <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas">original quarterly publication</a> measures the share of mortgage loans at least 90 days past due. Seasonal effects remain. We multiply the published percentage by 100 to express it per 10,000 mortgages. The change in this figure is also the change in basis points. One basis point equals 0.01 percentage point.</p>
+<p>Reporting differences led to revisions for 2019 through 2022. Earlier quarters were left as published. Use caution for comparisons crossing that break. The publisher includes Charlottetown for geographic coverage. The national figure comes from the national series. We do not average local rates.</p>
+<p>This historical view uses observed quarters only. It does not read or retain your mortgage calculator inputs. The shared URL includes the public area, quarter, comparison settings and edition. Source links open the publisher’s site. See the <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/cmhc-licence-agreement-use-of-data">terms for using the data</a>.</p>
+</section>
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+</body></html>
